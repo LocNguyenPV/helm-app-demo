@@ -1,17 +1,13 @@
+# ingress.yaml
 {{- if .Values.ingress.enabled }}
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: {{ include "hello-app.fullname" . }}
+  name: hello-app
   labels:
-    app: {{ include "hello-app.name" . }}
+    app: hello-app
   annotations:
-    {{- if .Values.ingress.className }}
     kubernetes.io/ingress.class: {{ .Values.ingress.className }}
-    {{- end }}
-    {{- range $key, $value := .Values.ingress.annotations }}
-    {{ $key }}: {{ $value | quote }}
-    {{- end }}
 spec:
   rules:
   {{- range .Values.ingress.hosts }}
@@ -23,7 +19,7 @@ spec:
             pathType: {{ .pathType }}
             backend:
               service:
-                name: {{ include "hello-app.fullname" $ }}
+                name: hello-app
                 port:
                   number: {{ $.Values.service.port }}
         {{- end }}

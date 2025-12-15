@@ -1,22 +1,22 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: "{{ include 'hello-app.fullname' . }}"
+  name: hello-app
   labels:
-    app: "{{ include 'hello-app.name' . }}"
+    app: hello-app
 spec:
-  replicas: { { .Values.replicaCount } }
+  replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
-      app: "{{ include 'hello-app.name' . }}"
+      app: hello-app
   template:
     metadata:
       labels:
-        app: "{{ include 'hello-app.name' . }}"
+        app: hello-app
     spec:
       containers:
         - name: hello
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
-          imagePullPolicy: { { .Values.image.pullPolicy } }
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
             - containerPort: 80
