@@ -37,7 +37,8 @@ resources: {}
 
 autoscaling:
   enabled: false
-
+httpRoute:
+  enabled: false
 nodeSelector: {}
 tolerations: []
 affinity: {}
